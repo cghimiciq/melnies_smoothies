@@ -9,12 +9,6 @@ st.write(
   """Choose the fruits you want in your custom smoothie!
   """)
 
-url = "https://my.smoothiefroot.com/api/fruit/watermelon"
-response = requests.get(url)
-# smoothiefroot_response = requests.get("[https://my.smoothiefroot.com/api/fruit/watermelon](https://my.smoothiefroot.com/api/fruit/watermelon)")  
-smoothiefroot_response = requests.get(url)
-st.text(smoothiefroot_response.json())
-
 name_on_order = st.text_input('Name on Smoothie:')
 st.write('The name of your smoothie will be: ', name_on_order)
 cnx = st.connection("snowflake")
@@ -27,6 +21,13 @@ ingredients_list = st.multiselect(
     , my_dataframe
     , max_selections=5
 )
+
+url = "https://my.smoothiefroot.com/api/fruit/watermelon"
+response = requests.get(url)
+# smoothiefroot_response = requests.get("[https://my.smoothiefroot.com/api/fruit/watermelon](https://my.smoothiefroot.com/api/fruit/watermelon)")  
+smoothiefroot_response = requests.get(url)
+# st.text(smoothiefroot_response.json())
+sf_df = st.dataframe(data=smoothiefroot_response.json(), use_container_width=True)
 
 if ingredients_list:
     ingredients_string = ''
