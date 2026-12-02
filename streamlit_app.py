@@ -1,6 +1,6 @@
 # Import python packages
 import streamlit as st
-import snowflake.snowpark._internal
+# import snowflake.snowpark._internal
 from snowflake.snowpark.functions import col
 
 # Write directly to the app
